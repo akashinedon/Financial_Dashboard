@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createApp } from '../api/server';
+import { createApp } from '../api/index';
 import { db } from '../src/backend/store/database';
 
 process.env.JWT_SECRET = 'test-secret';
