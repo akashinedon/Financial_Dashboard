@@ -1,4 +1,4 @@
-import { createApp } from '../src/backend/server';
+import { createApp } from './server';
 
 // Vercel Node function entrypoint exporting the Express app
 export default createApp();

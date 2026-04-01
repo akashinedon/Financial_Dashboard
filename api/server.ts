@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
-import api from './api';
-import { ApiResponse } from './types';
+import api from '../src/backend/api';
+import { ApiResponse } from '../src/backend/types';
 
 const getToken = (req: Request): string => {
   return (req.headers.authorization as string) || '';
