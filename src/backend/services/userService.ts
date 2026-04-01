@@ -8,26 +8,26 @@
  */
 
 import bcrypt from 'bcryptjs';
-import { db } from '../store/database';
+import { db } from '../store/database.js';
 import { 
   UserPublic, 
   CreateUserRequest, 
   UpdateUserRequest,
   PaginatedResponse,
   PaginationParams
-} from '../types';
-import { validateCreateUser, validateUpdateUser } from '../utils/validation';
+} from '../types/index.js';
+import { validateCreateUser, validateUpdateUser } from '../utils/validation.js';
 import { 
   createValidationError, 
   createNotFoundError,
   createConflictError,
   createForbiddenError
-} from '../utils/errors';
+} from '../utils/errors.js';
 import { 
   AuthContext, 
   toPublicUser, 
   requirePermission 
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 
 /**
  * Get all users (admin only)

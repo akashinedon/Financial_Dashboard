@@ -12,7 +12,7 @@
  */
 
 import bcrypt from 'bcryptjs';
-import { User, Session, FinancialRecord, Category } from '../types';
+import { User, Session, FinancialRecord, Category } from '../types/index.js';
 
 // Provide storage that works in both browser (localStorage) and Node (in-memory)
 const hasLocalStorage = typeof globalThis !== 'undefined' && typeof (globalThis as any).localStorage !== 'undefined';

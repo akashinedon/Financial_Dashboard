@@ -6,7 +6,8 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
-import { api, UserPublic, UserRole, Permission, ROLE_PERMISSIONS } from '../backend/api';
+import { apiClient } from '../lib/apiClient';
+import { UserPublic, UserRole, Permission, ROLE_PERMISSIONS } from '../backend/types';
 
 const TOKEN_KEY = 'finance_auth_token';
 
@@ -36,7 +37,7 @@ export const useAuth = () => {
   }, []);
 
   const validateAndSetToken = async (token: string) => {
-    const result = await api.auth.getCurrentUser(token);
+    const result = await apiClient.auth.getCurrentUser(token);
     if (result.success && result.data) {
       setState({
         user: result.data,
@@ -56,7 +57,7 @@ export const useAuth = () => {
   };
 
   const login = useCallback(async (email: string, password: string) => {
-    const result = await api.auth.login(email, password);
+    const result = await apiClient.auth.login(email, password);
     if (result.success && result.data) {
       localStorage.setItem(TOKEN_KEY, result.data.token);
       setState({
@@ -72,7 +73,7 @@ export const useAuth = () => {
 
   const logout = useCallback(async () => {
     if (state.token) {
-      await api.auth.logout(state.token);
+      await apiClient.auth.logout(state.token);
     }
     localStorage.removeItem(TOKEN_KEY);
     setState({

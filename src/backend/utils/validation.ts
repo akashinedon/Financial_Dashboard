@@ -14,7 +14,7 @@ import {
   UserRole,
   TransactionType,
   Category
-} from '../types';
+} from '../types/index.js';
 
 export interface ValidationResult {
   valid: boolean;

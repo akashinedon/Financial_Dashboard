@@ -7,13 +7,13 @@
  * - Permission checking
  */
 
-import { db } from '../store/database';
-import { User, UserPublic, Permission, ROLE_PERMISSIONS, UserRole } from '../types';
+import { db } from '../store/database.js';
+import { User, UserPublic, Permission, ROLE_PERMISSIONS, UserRole } from '../types/index.js';
 import { 
   createUnauthorizedError, 
   createForbiddenError
-} from '../utils/errors';
-import { verifyAuthToken } from '../utils/authToken';
+} from '../utils/errors.js';
+import { verifyAuthToken } from '../utils/authToken.js';
 
 // Context that gets passed to service functions
 export interface AuthContext {

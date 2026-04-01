@@ -38,8 +38,35 @@ export const createApp = () => {
 	const app = express();
 	app.use(express.json());
 
-	app.get('/health', (_req, res) => {
+	// Minimal CORS to allow the frontend to call the API from any origin
+	app.use((req, res, next) => {
+		res.header('Access-Control-Allow-Origin', '*');
+		res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+		res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+		if (req.method === 'OPTIONS') {
+			return res.status(204).end();
+		}
+		next();
+	});
+
+	// Gracefully handle malformed JSON bodies
+	app.use((err: unknown, _req: Request, res: Response, next: () => void) => {
+		if (err instanceof SyntaxError) {
+			return res.status(400).json({
+				success: false,
+				error: { code: 'INVALID_INPUT', message: 'Invalid JSON payload' }
+			});
+		}
+		return next();
+	});
+
+	app.get(['/health', '/api/health'], (_req, res) => {
 		res.json({ status: 'ok' });
+	});
+
+	// Root helper to avoid 404 when probing the base URL
+	app.get('/', (_req, res) => {
+		res.json({ status: 'ok', message: 'API is running' });
 	});
 
 	// Auth routes

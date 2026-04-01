@@ -8,7 +8,7 @@
  * - Recent activity
  */
 
-import { db } from '../store/database';
+import { db } from '../store/database.js';
 import { 
   FinancialRecord,
   DashboardSummary,
@@ -16,12 +16,12 @@ import {
   MonthlyTrend,
   Category,
   TransactionType
-} from '../types';
+} from '../types/index.js';
 import { 
   AuthContext, 
   requirePermission,
   requireAnyPermission
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 
 /**
  * Get complete dashboard summary

@@ -5,7 +5,7 @@
  * for the API layer.
  */
 
-import { ApiError, ApiResponse } from '../types';
+import { ApiError, ApiResponse } from '../types/index.js';
 
 // HTTP Status Codes
 export const HTTP_STATUS = {

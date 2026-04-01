@@ -8,15 +8,15 @@
  */
 
 import bcrypt from 'bcryptjs';
-import { db } from '../store/database';
-import { LoginRequest, LoginResponse, UserPublic } from '../types';
-import { validateLogin } from '../utils/validation';
+import { db } from '../store/database.js';
+import { LoginRequest, LoginResponse, UserPublic } from '../types/index.js';
+import { validateLogin } from '../utils/validation.js';
 import { 
   createValidationError, 
   createUnauthorizedError
-} from '../utils/errors';
-import { toPublicUser, authenticate as authMiddleware, AuthContext } from '../middleware/auth';
-import { signSessionToken, verifyAuthToken } from '../utils/authToken';
+} from '../utils/errors.js';
+import { toPublicUser, authenticate as authMiddleware, AuthContext } from '../middleware/auth.js';
+import { signSessionToken, verifyAuthToken } from '../utils/authToken.js';
 
 const extractSessionId = (token: string): string => {
   const clean = token.startsWith('Bearer ') ? token.slice(7) : token;

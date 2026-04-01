@@ -15,7 +15,6 @@ import Dashboard from './components/Dashboard';
 import RecordsPage from './components/RecordsPage';
 import UsersPage from './components/UsersPage';
 import InsightsPage from './components/InsightsPage';
-import { api } from './backend/api';
 
 type Page = 'dashboard' | 'records' | 'users' | 'insights';
 
@@ -41,13 +40,6 @@ const App: React.FC = () => {
   const canManageRecords = auth.hasPermission('records:create');
   const canViewUsers = auth.hasPermission('users:read');
   const canViewInsights = auth.hasPermission('insights:read');
-
-  const handleResetDb = () => {
-    if (confirm('Are you sure you want to reset the database? This will restore all sample data.')) {
-      api.system.resetDatabase();
-      window.location.reload();
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800">
@@ -215,12 +207,6 @@ const App: React.FC = () => {
               Finance Dashboard • Backend Access Control Demo
             </div>
             <div className="flex items-center gap-4">
-              <button
-                onClick={handleResetDb}
-                className="text-xs text-slate-500 hover:text-slate-400 transition-colors"
-              >
-                Reset Database
-              </button>
               <div className="text-xs text-slate-500">
                 Role: <span className="capitalize text-slate-400">{auth.user.role}</span>
               </div>

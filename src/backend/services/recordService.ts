@@ -7,7 +7,7 @@
  * - Soft delete support
  */
 
-import { db } from '../store/database';
+import { db } from '../store/database.js';
 import { 
   FinancialRecord, 
   CreateRecordRequest, 
@@ -15,17 +15,17 @@ import {
   RecordFilters,
   PaginatedResponse,
   PaginationParams
-} from '../types';
-import { validateCreateRecord, validateUpdateRecord } from '../utils/validation';
+} from '../types/index.js';
+import { validateCreateRecord, validateUpdateRecord } from '../utils/validation.js';
 import { 
   createValidationError, 
   createNotFoundError
-} from '../utils/errors';
+} from '../utils/errors.js';
 import { 
   AuthContext, 
   requirePermission,
   requireAnyPermission
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 
 /**
  * Apply filters to records

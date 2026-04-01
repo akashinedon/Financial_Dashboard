@@ -5,7 +5,8 @@
  */
 
 import { useCallback, useState } from 'react';
-import { api, ApiResponse } from '../backend/api';
+import { apiClient } from '../lib/apiClient';
+import { ApiResponse } from '../backend/types';
 
 const TOKEN_KEY = 'finance_auth_token';
 
@@ -48,27 +49,27 @@ export const useDashboard = () => {
   const token = getToken();
 
   const getSummary = useCallback(async (dateRange?: { startDate?: string; endDate?: string }) => {
-    return api.dashboard.getSummary(token, dateRange);
+    return apiClient.dashboard.getSummary(token, dateRange);
   }, [token]);
 
   const getIncomeSummary = useCallback(async () => {
-    return api.dashboard.getIncomeSummary(token);
+    return apiClient.dashboard.getIncomeSummary(token);
   }, [token]);
 
   const getExpenseSummary = useCallback(async () => {
-    return api.dashboard.getExpenseSummary(token);
+    return apiClient.dashboard.getExpenseSummary(token);
   }, [token]);
 
   const getBalanceHistory = useCallback(async (days?: number) => {
-    return api.dashboard.getBalanceHistory(token, days);
+    return apiClient.dashboard.getBalanceHistory(token, days);
   }, [token]);
 
   const getInsights = useCallback(async () => {
-    return api.dashboard.getInsights(token);
+    return apiClient.dashboard.getInsights(token);
   }, [token]);
 
   const getPeriodComparison = useCallback(async (days?: number) => {
-    return api.dashboard.getPeriodComparison(token, days);
+    return apiClient.dashboard.getPeriodComparison(token, days);
   }, [token]);
 
   return {
@@ -95,11 +96,11 @@ export const useRecords = () => {
     },
     pagination?: { page?: number; limit?: number }
   ) => {
-    return api.records.list(token, filters, pagination);
+    return apiClient.records.list(token, filters, pagination);
   }, [token]);
 
   const getById = useCallback(async (id: string) => {
-    return api.records.getById(token, id);
+    return apiClient.records.getById(token, id);
   }, [token]);
 
   const create = useCallback(async (data: {
@@ -109,7 +110,7 @@ export const useRecords = () => {
     date: string;
     description?: string;
   }) => {
-    return api.records.create(token, data);
+    return apiClient.records.create(token, data as any);
   }, [token]);
 
   const update = useCallback(async (id: string, data: {
@@ -119,11 +120,11 @@ export const useRecords = () => {
     date?: string;
     description?: string;
   }) => {
-    return api.records.update(token, id, data);
+    return apiClient.records.update(token, id, data as any);
   }, [token]);
 
   const remove = useCallback(async (id: string) => {
-    return api.records.delete(token, id);
+    return apiClient.records.delete(token, id);
   }, [token]);
 
   return { list, getById, create, update, remove };
@@ -134,11 +135,11 @@ export const useUsers = () => {
   const token = getToken();
 
   const list = useCallback(async (page?: number, limit?: number) => {
-    return api.users.list(token, page, limit);
+    return apiClient.users.list(token, page, limit);
   }, [token]);
 
   const getById = useCallback(async (id: string) => {
-    return api.users.getById(token, id);
+    return apiClient.users.getById(token, id);
   }, [token]);
 
   const create = useCallback(async (data: {
@@ -147,7 +148,7 @@ export const useUsers = () => {
     password: string;
     role: 'admin' | 'analyst' | 'viewer';
   }) => {
-    return api.users.create(token, data);
+    return apiClient.users.create(token, data);
   }, [token]);
 
   const update = useCallback(async (id: string, data: {
@@ -156,15 +157,15 @@ export const useUsers = () => {
     role?: 'admin' | 'analyst' | 'viewer';
     status?: 'active' | 'inactive';
   }) => {
-    return api.users.update(token, id, data);
+    return apiClient.users.update(token, id, data);
   }, [token]);
 
   const remove = useCallback(async (id: string) => {
-    return api.users.delete(token, id);
+    return apiClient.users.delete(token, id);
   }, [token]);
 
   const changeStatus = useCallback(async (id: string, status: 'active' | 'inactive') => {
-    return api.users.changeStatus(token, id, status);
+    return apiClient.users.changeStatus(token, id, status);
   }, [token]);
 
   return { list, getById, create, update, remove, changeStatus };

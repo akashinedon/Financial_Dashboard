@@ -10,8 +10,8 @@
  * from the frontend, simulating API calls.
  */
 
-import { ApiResponse } from '../types';
-import { handleServiceCall, BackendError, successResponse } from '../utils/errors';
+import { ApiResponse } from '../types/index.js';
+import { handleServiceCall, BackendError, successResponse } from '../utils/errors.js';
 
 // Re-export types
 export type { 
@@ -22,24 +22,24 @@ export type {
   PaginationParams, PaginatedResponse,
   DashboardSummary, CategoryTotal, MonthlyTrend,
   ApiResponse, ApiError, Permission
-} from '../types';
+} from '../types/index.js';
 
 // Re-export constants
-export { ROLE_PERMISSIONS } from '../types';
+export { ROLE_PERMISSIONS } from '../types/index.js';
 
 // Import services
-import * as authService from '../services/authService';
-import * as userService from '../services/userService';
-import * as recordService from '../services/recordService';
-import * as dashboardService from '../services/dashboardService';
+import * as authService from '../services/authService.js';
+import * as userService from '../services/userService.js';
+import * as recordService from '../services/recordService.js';
+import * as dashboardService from '../services/dashboardService.js';
 
 // Import auth utilities
-import { authenticate } from '../middleware/auth';
-import type { AuthContext } from '../middleware/auth';
-export type { AuthContext } from '../middleware/auth';
+import { authenticate } from '../middleware/auth.js';
+import type { AuthContext } from '../middleware/auth.js';
+export type { AuthContext } from '../middleware/auth.js';
 
 // Import database for reset functionality
-import { db } from '../store/database';
+import { db } from '../store/database.js';
 
 // ===== Auth API =====
 export const api = {
